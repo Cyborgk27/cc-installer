@@ -1,0 +1,18 @@
+services:
+  cc-backend:
+    build:
+      context: ./backend        # Entra a la carpeta del repo clonado
+      dockerfile: CC.Api/Dockerfile  # Busca el Dockerfile dentro de la carpeta API
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+
+  cc-frontend:
+    build:
+      context: ./frontend       # Entra a la carpeta del repo frontend
+      dockerfile: Dockerfile    # Usa el Dockerfile de la raíz
+    ports:
+      - "4200:80"
+    depends_on:
+      - cc-backend
